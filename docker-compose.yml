@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  weather-api-complete-mcp:
+    build: .
+    container_name: weather-api-complete-mcp-server
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - STAGE=${STAGE:-MAINNET}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - WEATHER_API_COMPLETE_API_KEY=${WEATHER_API_COMPLETE_API_KEY}    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3 
